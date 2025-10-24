@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Mulheres</title>
+     <link rel="icon" type="image/png" href="foto site/logosfundo.png">
+
+    <!-- Font Awesome para ícones -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* ===== Estilo Global ===== */
+        body {
+            font-family: 'Arial';
+            margin: 0;
+            padding: 0;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ===== Header ===== */
+        header {
+            background: #700636;
+            color: white;
+            padding: 25px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+              height: 100px;  
+        }
+
+        header h1 { margin: 0; font-size: 2em; }
+        nav { margin-top: -13px; }
+        nav a {
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.3s;
+        }
+        nav a:hover { color: #7c1e42; transform: scale(1.1); }
+
+        /* ===== Seções ===== */
+        section { padding: 70px 20px; text-align: center; }
+        section h2 { color: #700636; font-size: 2em; margin-bottom: 20px; }
+        section p { max-width: 700px; margin: auto; font-size: 1.1em; line-height: 1.6; }
+
+        /* ===== Produto / Pulseira ===== */
+        .product img {
+            max-width: 250px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+        .btn-emergency {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #700636;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .btn-emergency:hover { background: #700636; transform: scale(1.1); }
+
+        /* ===== Como Funciona ===== */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .step {
+            background: white;
+            padding: 25px;
+            width: 200px;
+            border-radius: 15px;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .step:hover { transform: translateY(-10px); box-shadow: 0 12px 15px rgba(0,0,0,0.2); }
+        .step i { font-size: 40px; color: #700636; margin-bottom: 15px; }
+        .step h3 { margin: 10px 0; }
+        .step p { font-size: 0.95em; }
+
+        /* ===== Serviços / Conscientização ===== */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service {
+            background: white;
+            padding: 25px;
+            width: 220px;
+            border-radius: 15px;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service:hover { transform: translateY(-10px); box-shadow: 0 15px 20px rgba(0,0,0,0.25); }
+        .service i { font-size: 50px; color: #700636; margin-bottom: 15px; transition: color 0.3s, transform 0.3s; }
+        .service:hover i { color: #ffb703; transform: rotate(15deg); }
+        .service h3 { margin: 10px 0; }
+        .service p { font-size: 0.95em; }
+
+        /* ===== Relatos ===== */
+        .testimonials { max-width: 800px; margin: auto; display: flex; flex-direction: column; gap: 25px; }
+        .testimonial { background: #ffe6e6; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+         /* Botões e blocos */
+    .btn-emergency:hover { background: #a80050; transform: scale(1.1); }
+
+    .testimonial {
+      background: #ffe6e6;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    /* Caixa de envio de relato */
+    .relato-form {
+      max-width: 500px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .relato-form input, .relato-form textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .relato-form button {
+      background: #700636;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .relato-form button:hover { background: #a80050; }
+
+    footer {
+      background: #333;
+      color: white;
+      padding: 25px 10px;
+      text-align: center;
+    }
+
+        /* ===== Contato ===== */
+        .contact form {
+            max-width: 450px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .contact input, .contact textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .contact button {
+            background:#700636;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .contact button:hover { background: #700636; transform: scale(1.05); }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #333;
+            color: white;
+            padding: 25px 10px;
+            text-align: center;
+        }
+        footer a { color: #ffb703; }
+
+        /* ===== Responsividade ===== */
+        @media (max-width: 768px) {
+            .services, .steps { flex-direction: column; gap: 20px; }
+        }
+        #sobre{
+            p {
+                font-size: 20px;
+            line-height: 1.3;
+}
+        }
+        #pulseira{
+          margin-top: -85px;
+                        p {
+                font-size: 20px;
+            line-height: 1.3;
+}
+        }
+        
+
+  /* Caixa de envio de relato */
+    .relato-form {
+      max-width: 500px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .relato-form input, .relato-form textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .relato-form button {
+      background: #700636;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .relato-form button:hover { background: #a80050; }
+
+    #Formulário{
+   margin-top: -10px;
+    }
+
+    #foto{
+        margin-top: -20px;
+margin-bottom: 60px;
+    }
+    #contato{
+    .relato-form {
+      max-width: 500px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+ 
+    </style>
+</head>
+<body>
+
+    <!-- ===== Header ===== -->
+    <header>
+        <div id="cabecalho_total" style=" display: flex; align-items: center; align-content: center;">
+            <div id="tit_esq">
+                <img src="foto site/logosfundo.png" width="100px">
+            </div>    
+            <div id="tit_dir"></div>
+                <h1>SOS MULHERES</h1>
+            </div>
+        </div>    
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#Futuro">Projetos</a>
+            <a href="#relatos">Relatos</a>
+            <a href="#contato">Contato</a>
+            <a href="#tempitu">Por que?</a>
+            <a href="#Equipe">Equipe</a>
+        </nav>
+    </header>
+
+    <!-- ===== Sobre ===== -->
+     <div id="sobre"></div>
+    <section>
+        <h2>Sobre a SOS Mulheres</h2>
+       <p>
+          A <strong>SOS Mulheres </strong>é uma empresa voltada para apoiar, orientar e proteger mulheres em situação de risco ou vulnerabilidade. 
+           Nosso compromisso é oferecer <strong>informação, acolhimento e ferramentas de segurança, </strong> ajudando a construir uma <strong>sociedade mais justa e igualitária. </strong>
+        </p>
+        <br>
+            <div id="Futuro"></div>
+ <p>Com isso criaremos uma <strong>pulseira prática e discreta  </strong>que permite <strong>pedir ajuda com apenas um toque. </strong> Trabalhamos com <strong> empatia, respeito e dedicação, </strong>garantindo <strong>que cada mulher encontre um espaço seguro e de confiança  </strong>para buscar ajuda.
+     </p>
+           
+    </section>
+
+    
+    
+     
+
+    <!-- ===== Serviços / Conscientização ===== -->     
+    <section>
+        <h2 class="titulo" style=" margin-top: -80px;">Projetos Futuros</h2>
+        <div class="services">
+            <div class="service"> 
+                <h3>Aplicativo Informativo</h3>
+                <p>Dicas de segurança e orientações para mulheres. Além da Integração à pulseira.</p>
+            </div>
+            <div class="service">
+                <h3>Conscientização</h3>
+                <p>Material educativo sobre violência e prevenção.</p>
+            </div>
+            <div class="service">
+                <h3>Outros Modelos</h3>
+                <p>Cada mulher tem um estilo único e futuramente todas poderam esolher qual mais se adapta ao seu.</p>
+            </div>
+        </div>
+         <h2>EVA</h2>
+        <p>
+           Eva (emergência, vida e 
+alerta) é uma pulseira inteligente com localizador e alarme de emergência para 
+ajudar mulheres em perigo. Possui sistema de alarme, rastreamento em tempo 
+real, aplicativo informativo, contato direto com a delegacia e acesso à 
+conscientização sobre a violência contra as mulheres, garantindo segurança e 
+autonomia. 
+        </p>
+        <br>
+        <img src="foto site/smartwatch.jpg" alt="Pulseira SOS" width="300px">
+        <p>Imagem ilustrativa</p>
+         <h2>Como Funciona</h2>
+        <div class="steps">
+            <div class="step">
+                <i class="fas fa-hand-pointer"></i>
+                <h3>Acione a Pulseira</h3>
+                <p>Pressione o botão em situações de perigo.</p>
+            </div>
+            <div class="step">
+                <i class="fas fa-bell"></i>
+                <h3>Alerta Imediato</h3>
+                <p>Dispositivo envia aviso sonoro discreto e alerta seu contato.</p>
+            </div>
+            <div class="step">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Localização em Tempo Real</h3>
+                <p>Seu contato recebe sua posição exata para ajuda rápida.</p>
+            </div>
+            <div class="step" id="relatos">
+                <i class="fas fa-phone"></i>
+                <h3>Contato Direto</h3>
+                <p>Possibilidade de acionar polícia ou serviços de emergência.</p>
+            </div>
+        </div>
+     </section>
+
+
+    <!-- ===== Relatos ===== -->
+  <section >
+    <h2 class="titulo"class="titulo" style=" margin-top: -80px; ">Compartilhe Seu Relato</h2>
+    <p>Deixe sua história de superação ou sua experiência. Sua voz pode inspirar e ajudar outras mulheres </p>
+
+    <!-- Formulário -->
+    <div class="relato-form" id="relatos">
+      <input type="text" id="nome" placeholder="Seu nome (opcional)">
+      <div id="contato"></div>
+      <textarea id="mensagem" rows="4" placeholder="Escreva seu relato..." required></textarea>
+      <button onclick="enviarRelato()" >Enviar Relato</button>
+    </div>
+
+    <!-- Exibição dos relatos -->
+    <div id="lista-relatos" class="testimonials"></div>
+  </section>
+
+<!-- ===== SCRIPT ===== -->
+  <script>
+    // Função para carregar relatos salvos
+    function carregarRelatos() {
+      const lista = document.getElementById('lista-relatos');
+      const relatos = JSON.parse(localStorage.getItem('relatos')) || [];
+      lista.innerHTML = '';
+
+      relatos.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'testimonial';
+        div.innerHTML = `<p>"${r.mensagem}"</p><strong>- ${r.nome || 'Anônima'}</strong>`;
+        lista.appendChild(div);
+      });
+    }
+
+    // Função para enviar relato
+    function enviarRelato() {
+      const nome = document.getElementById('nome').value;
+      const mensagem = document.getElementById('mensagem').value;
+
+      if (mensagem.trim() === '') {
+        alert('Por favor, escreva um relato antes de enviar.');
+        return;
+      }
+
+      const novoRelato = { nome, mensagem };
+      const relatos = JSON.parse(localStorage.getItem('relatos')) || [];
+      relatos.push(novoRelato);
+      localStorage.setItem('relatos', JSON.stringify(relatos));
+
+      document.getElementById('mensagem').value = '';
+      document.getElementById('nome').value = '';
+      carregarRelatos();
+    }
+
+    // Carregar relatos ao abrir o site
+    window.onload = carregarRelatos;
+  </script>
+
+
+    <!-- ===== Contato ===== -->
+    <section class="contact">
+        
+        <h2 class="titulo" style=" margin-top: -80px; " >Contato</h2>
+
+
+        <section>
+        <form action="vmens.php" method="post" id="Formulário">
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu email" required>
+            <div id="tempitu"></div>
+            <input type="text" placeholder="Sua mensagem" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+        </section> 
+    </section>
+    <!-- ===== Motios ===== -->
+    <section>
+        <h2  style=" margin-top: -30px; " id="Equipe">Por que é uma pauta importante? </h2> 
+   <p>Porque falar sobre <strong>segurança feminina</strong> é falar sobre 
+  <strong>direitos, liberdade e dignidade</strong>. 
+  <strong>Cada mulher merece viver sem medo</strong> e 
+  <strong>cada passo em direção à proteção</strong> é um passo em direção à 
+  <strong>igualdade</strong>.</section></p>
+    </section>
+
+
+    <section>
+    <h2 class="titulo" style=" margin-top: -100px; margin-bottom: 50px;">Nossa Equipe</h2>
+    <div class="steps" id="foto">
+            <div class="step">
+                <h3>Alice Lima</h3>
+                 <img src="foto site/alice.png" width="200px">
+                <p><strong>Backend</strong></p>
+            </div>
+            <div class="step">
+                <h3>Ana Santos</h3>
+                 <img src="foto site/Ana.png" width="200px">
+                <p><strong>Gestão</strong></p>
+            </div>            
+            <div class="step">
+                <h3>Júlia Natali</h3>
+                <img src="foto site/Julia.png" width="200px">
+                  <p><strong>Desing</strong></p>
+            </div>
+            <div class="step">
+                <h3>Luiz Rezende</h3>
+                <img src="foto site/Reende.png" width="200px">
+                <p><strong>Frontend</strong></p>
+            </div>
+            <div class="step">
+                
+                <h3>Vitória Nepomuceno</h3>
+                <img src="foto site/nepomuceno.png" width="200px">
+                <p><strong>Hardware</strong></p>
+            </div>
+        </div>
+</section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>&copy; 2025 SOS Mulheres | Projeto Acadêmico. Não substitui serviços oficiais de emergência.</p>
+    </footer>
+
+</body>
+</html>
